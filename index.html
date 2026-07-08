@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="삶의 경험과 인문학적 사유를 글로 기록하는 개인 홈페이지입니다."
+    >
+    <title>삶의 문장들 | 인생과 인문학 에세이</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1d2525;
+        --muted: #63706d;
+        --line: #d9ded8;
+        --paper: #f7f4ee;
+        --paper-deep: #ece6db;
+        --green: #2f5e50;
+        --green-deep: #1f4139;
+        --blue: #24445e;
+        --rust: #9b4f34;
+        --white: #fffdf8;
+        --shadow: 0 18px 55px rgba(29, 37, 37, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family:
+          "Pretendard",
+          "Apple SD Gothic Neo",
+          "Noto Sans KR",
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        line-height: 1.65;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 1px solid rgba(217, 222, 216, 0.85);
+        background: rgba(247, 244, 238, 0.92);
+        backdrop-filter: blur(18px);
+      }
+
+      .nav {
+        width: min(1120px, calc(100% - 32px));
+        min-height: 64px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--green-deep);
+        color: var(--white);
+        font-family: Georgia, serif;
+        font-size: 18px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .nav-links a:hover,
+      .nav-links a:focus-visible {
+        color: var(--green-deep);
+      }
+
+      .hero {
+        min-height: calc(100vh - 64px);
+        display: grid;
+        align-items: end;
+        background:
+          linear-gradient(90deg, rgba(10, 20, 18, 0.72), rgba(10, 20, 18, 0.24) 54%, rgba(10, 20, 18, 0.06)),
+          linear-gradient(0deg, rgba(29, 37, 37, 0.42), transparent 42%),
+          url("assets/hero-writing-desk.png") center / cover;
+        color: var(--white);
+      }
+
+      .hero-inner {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 86px 0 78px;
+      }
+
+      .eyebrow {
+        margin: 0 0 18px;
+        color: rgba(255, 253, 248, 0.8);
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .hero h1 {
+        max-width: 740px;
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(46px, 8vw, 88px);
+        line-height: 1.05;
+        font-weight: 700;
+      }
+
+      .hero-copy {
+        max-width: 620px;
+        margin: 24px 0 0;
+        color: rgba(255, 253, 248, 0.86);
+        font-size: clamp(17px, 2.2vw, 21px);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 34px;
+      }
+
+      .button {
+        min-height: 46px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 1px solid rgba(255, 253, 248, 0.54);
+        border-radius: 999px;
+        padding: 10px 18px;
+        background: rgba(255, 253, 248, 0.12);
+        color: var(--white);
+        font-weight: 800;
+      }
+
+      .button.primary {
+        border-color: var(--white);
+        background: var(--white);
+        color: var(--green-deep);
+      }
+
+      main {
+        overflow: hidden;
+      }
+
+      .section {
+        padding: 76px 0;
+      }
+
+      .section.alt {
+        background: var(--white);
+      }
+
+      .wrap {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .section-heading {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(260px, 0.7fr);
+        gap: 42px;
+        align-items: end;
+        margin-bottom: 34px;
+      }
+
+      .section-heading h2 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(34px, 5vw, 56px);
+        line-height: 1.08;
+      }
+
+      .section-heading p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 16px;
+      }
+
+      .essay-list {
+        display: grid;
+        gap: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .essay {
+        display: grid;
+        grid-template-columns: 120px minmax(0, 1fr) 150px;
+        gap: 24px;
+        align-items: center;
+        min-height: 118px;
+        border-bottom: 1px solid var(--line);
+        padding: 24px 0;
+      }
+
+      .essay time {
+        color: var(--rust);
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .essay h3 {
+        margin: 0 0 8px;
+        font-size: clamp(21px, 3vw, 30px);
+        line-height: 1.22;
+      }
+
+      .essay p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .essay .tag {
+        justify-self: end;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 7px 12px;
+        color: var(--green-deep);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .themes {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .theme {
+        min-height: 240px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 24px;
+        background: var(--paper);
+      }
+
+      .theme-number {
+        color: var(--rust);
+        font-family: Georgia, serif;
+        font-size: 34px;
+      }
+
+      .theme h3 {
+        margin: 38px 0 12px;
+        font-size: 23px;
+      }
+
+      .theme p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: minmax(260px, 0.68fr) minmax(0, 1fr);
+        gap: 56px;
+        align-items: start;
+      }
+
+      .quote {
+        border-left: 4px solid var(--rust);
+        padding-left: 22px;
+        color: var(--blue);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(26px, 4vw, 42px);
+        line-height: 1.2;
+      }
+
+      .about-copy p {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      .note-band {
+        background: var(--green-deep);
+        color: var(--white);
+      }
+
+      .note-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(260px, 0.55fr);
+        gap: 42px;
+        align-items: center;
+      }
+
+      .note-inner h2 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(34px, 5vw, 58px);
+        line-height: 1.08;
+      }
+
+      .note-inner p {
+        margin: 0;
+        color: rgba(255, 253, 248, 0.78);
+      }
+
+      .subscribe {
+        display: grid;
+        gap: 12px;
+      }
+
+      .subscribe input {
+        width: 100%;
+        min-height: 50px;
+        border: 1px solid rgba(255, 253, 248, 0.42);
+        border-radius: 8px;
+        padding: 0 14px;
+        background: rgba(255, 253, 248, 0.08);
+        color: var(--white);
+        font: inherit;
+      }
+
+      .subscribe input::placeholder {
+        color: rgba(255, 253, 248, 0.62);
+      }
+
+      .subscribe button {
+        min-height: 50px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--white);
+        color: var(--green-deep);
+        font: inherit;
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .site-footer {
+        border-top: 1px solid var(--line);
+        padding: 28px 0;
+        background: var(--paper-deep);
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .footer-inner {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      @media (max-width: 760px) {
+        .nav {
+          align-items: flex-start;
+          flex-direction: column;
+          justify-content: center;
+          padding: 14px 0;
+        }
+
+        .nav-links {
+          width: 100%;
+          justify-content: space-between;
+          gap: 10px;
+          font-size: 13px;
+        }
+
+        .hero {
+          min-height: 680px;
+          background:
+            linear-gradient(90deg, rgba(10, 20, 18, 0.8), rgba(10, 20, 18, 0.32)),
+            linear-gradient(0deg, rgba(29, 37, 37, 0.48), transparent 46%),
+            url("assets/hero-writing-desk.png") center / cover;
+        }
+
+        .hero-inner {
+          padding: 72px 0 58px;
+        }
+
+        .section {
+          padding: 58px 0;
+        }
+
+        .section-heading,
+        .about-grid,
+        .note-inner {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+
+        .essay {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+
+        .essay .tag {
+          justify-self: start;
+        }
+
+        .themes {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-inner {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="주요 메뉴">
+        <a class="brand" href="#top" aria-label="홈으로">
+          <span class="brand-mark">文</span>
+          <span>삶의 문장들</span>
+        </a>
+        <div class="nav-links">
+          <a href="#essays">글</a>
+          <a href="#themes">주제</a>
+          <a href="#about">소개</a>
+          <a href="#letter">소식</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-inner">
+          <p class="eyebrow">Life Essays & Humanities</p>
+          <h1 id="hero-title">살아낸 시간에서 건져 올린 인문학</h1>
+          <p class="hero-copy">
+            평범한 하루, 오래 남은 상처, 사람과 관계, 책에서 만난 문장을
+            천천히 기록합니다. 삶을 해석하는 글, 다시 살아갈 용기를 주는
+            문장을 모읍니다.
+          </p>
+          <div class="hero-actions" aria-label="바로가기">
+            <a class="button primary" href="#essays">최근 글 읽기</a>
+            <a class="button" href="#about">글쓴이 소개</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="essays">
+        <div class="wrap">
+          <div class="section-heading">
+            <h2>최근에 쓴 글</h2>
+            <p>
+              개인의 경험에서 출발하지만, 누구나 한 번쯤 지나온 마음의 장면을
+              함께 들여다봅니다.
+            </p>
+          </div>
+
+          <div class="essay-list">
+            <article class="essay">
+              <time datetime="2026-07-08">2026.07.08</time>
+              <div>
+                <h3>인생은 왜 늘 늦게 이해되는가</h3>
+                <p>
+                  그때는 몰랐던 말과 선택들이 시간이 지난 뒤에야 하나의 문장으로
+                  연결되는 순간에 대하여.
+                </p>
+              </div>
+              <span class="tag">삶의 해석</span>
+            </article>
+
+            <article class="essay">
+              <time datetime="2026-07-08">2026.07.08</time>
+              <div>
+                <h3>상처를 지식으로 바꾸는 일</h3>
+                <p>
+                  아픈 경험을 미화하지 않으면서도, 그것이 나를 이해하는 언어가
+                  되는 과정을 기록합니다.
+                </p>
+              </div>
+              <span class="tag">마음</span>
+            </article>
+
+            <article class="essay">
+              <time datetime="2026-07-08">2026.07.08</time>
+              <div>
+                <h3>책은 답보다 좋은 질문을 남긴다</h3>
+                <p>
+                  철학과 문학의 문장들이 일상의 판단, 관계, 태도에 스며드는
+                  방식에 관하여.
+                </p>
+              </div>
+              <span class="tag">인문학</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="themes">
+        <div class="wrap">
+          <div class="section-heading">
+            <h2>다루는 주제</h2>
+            <p>
+              하나의 정답을 말하기보다, 살아가며 붙잡게 되는 질문들을 오래
+              바라봅니다.
+            </p>
+          </div>
+
+          <div class="themes">
+            <article class="theme">
+              <div class="theme-number">01</div>
+              <h3>경험의 기록</h3>
+              <p>
+                실패, 전환점, 관계, 일과 선택처럼 직접 살아낸 장면을 글의
+                출발점으로 삼습니다.
+              </p>
+            </article>
+
+            <article class="theme">
+              <div class="theme-number">02</div>
+              <h3>인문학의 언어</h3>
+              <p>
+                철학, 문학, 역사, 예술의 문장을 빌려 오늘의 고민을 다시
+                해석합니다.
+              </p>
+            </article>
+
+            <article class="theme">
+              <div class="theme-number">03</div>
+              <h3>삶의 태도</h3>
+              <p>
+                더 잘 사는 기술보다, 무너지지 않고 살아가는 태도와 리듬을
+                탐구합니다.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="about">
+        <div class="wrap about-grid">
+          <div class="quote">
+            "나의 이야기가 누군가에게는 자기 삶을 다시 읽는 첫 문장이 되기를."
+          </div>
+          <div class="about-copy">
+            <p>
+              이곳은 개인의 삶에서 길어 올린 경험과 인문학적 사유를 함께 담는
+              글쓰기 공간입니다. 거창한 결론보다 솔직한 관찰을, 빠른 조언보다
+              오래 남는 문장을 지향합니다.
+            </p>
+            <p>
+              글은 에세이, 짧은 생각, 책과 문장에 대한 기록, 일상에서 만난
+              질문들로 구성됩니다. 아직 완성되지 않은 사람의 말이기에 더 가까이
+              닿을 수 있다고 믿습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section note-band" id="letter">
+        <div class="wrap note-inner">
+          <div>
+            <h2>새 글을 천천히 받아보세요</h2>
+            <p>
+              이름과 이메일을 연결하면 뉴스레터 영역으로 확장할 수 있습니다.
+              지금은 홈페이지용 기본 폼으로 준비해두었습니다.
+            </p>
+          </div>
+          <form class="subscribe">
+            <label>
+              <span class="eyebrow">Email</span>
+              <input type="email" name="email" placeholder="your@email.com">
+            </label>
+            <button type="button">소식 받기</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>© 2026 삶의 문장들</span>
+        <span>경험과 인문학을 기록하는 개인 홈페이지</span>
+      </div>
+    </footer>
+  </body>
+</html>
