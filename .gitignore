@@ -10,3 +10,4 @@ memory/
 openclaw-workspace-state.json
 .vercel/
 
+.vercel
