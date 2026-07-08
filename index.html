@@ -11,17 +11,20 @@
     <style>
       :root {
         color-scheme: light;
-        --ink: #1d2525;
-        --muted: #63706d;
-        --line: #d9ded8;
-        --paper: #f7f4ee;
-        --paper-deep: #ece6db;
-        --green: #2f5e50;
-        --green-deep: #1f4139;
-        --blue: #24445e;
-        --rust: #9b4f34;
+        --ink: #18211f;
+        --muted: #65726f;
+        --faint: #8a928d;
+        --line: #d7ddd7;
+        --paper: #f4f0e8;
+        --paper-soft: #fbfaf6;
+        --mist: #e7ece8;
+        --forest: #183b34;
+        --forest-2: #26564c;
+        --blue: #263f59;
+        --clay: #9a5137;
+        --gold: #c59a52;
         --white: #fffdf8;
-        --shadow: 0 18px 55px rgba(29, 37, 37, 0.12);
+        --shadow: 0 24px 70px rgba(18, 28, 25, 0.16);
       }
 
       * {
@@ -34,7 +37,9 @@
 
       body {
         margin: 0;
-        background: var(--paper);
+        background:
+          linear-gradient(90deg, rgba(24, 59, 52, 0.05) 1px, transparent 1px) 0 0 / 84px 84px,
+          var(--paper);
         color: var(--ink);
         font-family:
           "Pretendard",
@@ -44,7 +49,7 @@
           -apple-system,
           BlinkMacSystemFont,
           sans-serif;
-        line-height: 1.65;
+        line-height: 1.66;
       }
 
       a {
@@ -60,152 +65,228 @@
       .site-header {
         position: sticky;
         top: 0;
-        z-index: 10;
-        border-bottom: 1px solid rgba(217, 222, 216, 0.85);
-        background: rgba(247, 244, 238, 0.92);
+        z-index: 20;
+        border-bottom: 1px solid rgba(24, 59, 52, 0.16);
+        background: rgba(251, 250, 246, 0.9);
         backdrop-filter: blur(18px);
       }
 
       .nav {
-        width: min(1120px, calc(100% - 32px));
-        min-height: 64px;
+        width: min(1180px, calc(100% - 36px));
+        min-height: 70px;
         margin: 0 auto;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 20px;
+        gap: 24px;
       }
 
       .brand {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
-        font-weight: 800;
+        gap: 12px;
+        font-weight: 900;
       }
 
       .brand-mark {
-        width: 34px;
-        height: 34px;
+        width: 38px;
+        height: 38px;
         display: grid;
         place-items: center;
+        border: 1px solid rgba(255, 253, 248, 0.4);
         border-radius: 50%;
-        background: var(--green-deep);
+        background: var(--forest);
         color: var(--white);
-        font-family: Georgia, serif;
-        font-size: 18px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 19px;
+        box-shadow: inset 0 0 0 5px rgba(255, 253, 248, 0.08);
       }
 
       .nav-links {
         display: flex;
         align-items: center;
-        gap: 22px;
+        gap: 26px;
         color: var(--muted);
         font-size: 14px;
-        font-weight: 700;
+        font-weight: 800;
+      }
+
+      .nav-links a {
+        position: relative;
+      }
+
+      .nav-links a::after {
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        width: 100%;
+        height: 2px;
+        background: var(--clay);
+        content: "";
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 180ms ease;
       }
 
       .nav-links a:hover,
       .nav-links a:focus-visible {
-        color: var(--green-deep);
+        color: var(--forest);
+      }
+
+      .nav-links a:hover::after,
+      .nav-links a:focus-visible::after {
+        transform: scaleX(1);
       }
 
       .hero {
-        min-height: calc(100vh - 64px);
+        min-height: calc(100vh - 70px);
         display: grid;
-        align-items: end;
+        align-items: stretch;
         background:
-          linear-gradient(90deg, rgba(10, 20, 18, 0.72), rgba(10, 20, 18, 0.24) 54%, rgba(10, 20, 18, 0.06)),
-          linear-gradient(0deg, rgba(29, 37, 37, 0.42), transparent 42%),
+          linear-gradient(90deg, rgba(9, 22, 20, 0.84), rgba(9, 22, 20, 0.48) 44%, rgba(9, 22, 20, 0.08)),
+          linear-gradient(0deg, rgba(9, 22, 20, 0.5), rgba(9, 22, 20, 0) 48%),
           url("assets/hero-writing-desk.png") center / cover;
         color: var(--white);
       }
 
       .hero-inner {
-        width: min(1120px, calc(100% - 32px));
+        width: min(1180px, calc(100% - 36px));
         margin: 0 auto;
-        padding: 86px 0 78px;
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(260px, 0.42fr);
+        gap: 60px;
+        align-items: end;
+        padding: 96px 0 76px;
       }
 
-      .eyebrow {
-        margin: 0 0 18px;
-        color: rgba(255, 253, 248, 0.8);
-        font-size: 14px;
-        font-weight: 800;
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 22px;
+        color: rgba(255, 253, 248, 0.78);
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0;
+      }
+
+      .kicker::before {
+        width: 38px;
+        height: 1px;
+        background: var(--gold);
+        content: "";
       }
 
       .hero h1 {
-        max-width: 740px;
+        max-width: 780px;
         margin: 0;
         font-family: Georgia, "Times New Roman", serif;
-        font-size: clamp(46px, 8vw, 88px);
-        line-height: 1.05;
+        font-size: 98px;
+        line-height: 1.02;
         font-weight: 700;
       }
 
       .hero-copy {
-        max-width: 620px;
-        margin: 24px 0 0;
-        color: rgba(255, 253, 248, 0.86);
-        font-size: clamp(17px, 2.2vw, 21px);
+        max-width: 650px;
+        margin: 26px 0 0;
+        color: rgba(255, 253, 248, 0.84);
+        font-size: 21px;
       }
 
       .hero-actions {
         display: flex;
         flex-wrap: wrap;
         gap: 12px;
-        margin-top: 34px;
+        margin-top: 36px;
       }
 
       .button {
-        min-height: 46px;
+        min-height: 48px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 8px;
-        border: 1px solid rgba(255, 253, 248, 0.54);
+        border: 1px solid rgba(255, 253, 248, 0.46);
         border-radius: 999px;
-        padding: 10px 18px;
-        background: rgba(255, 253, 248, 0.12);
+        padding: 11px 18px;
+        background: rgba(255, 253, 248, 0.1);
         color: var(--white);
-        font-weight: 800;
+        font-weight: 900;
       }
 
       .button.primary {
         border-color: var(--white);
         background: var(--white);
-        color: var(--green-deep);
+        color: var(--forest);
+      }
+
+      .hero-panel {
+        align-self: end;
+        border-top: 1px solid rgba(255, 253, 248, 0.42);
+        padding-top: 24px;
+        color: rgba(255, 253, 248, 0.82);
+      }
+
+      .issue {
+        display: grid;
+        grid-template-columns: 74px minmax(0, 1fr);
+        gap: 18px;
+        align-items: start;
+      }
+
+      .issue-number {
+        color: var(--gold);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 54px;
+        line-height: 0.9;
+      }
+
+      .issue strong {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--white);
+        font-size: 15px;
+      }
+
+      .issue p {
+        margin: 0;
+        font-size: 14px;
       }
 
       main {
         overflow: hidden;
       }
 
+      .wrap {
+        width: min(1180px, calc(100% - 36px));
+        margin: 0 auto;
+      }
+
       .section {
-        padding: 76px 0;
+        padding: 88px 0;
       }
 
       .section.alt {
-        background: var(--white);
+        background: var(--paper-soft);
       }
 
-      .wrap {
-        width: min(1120px, calc(100% - 32px));
-        margin: 0 auto;
+      .section.deep {
+        background: var(--forest);
+        color: var(--white);
       }
 
       .section-heading {
         display: grid;
-        grid-template-columns: minmax(0, 0.9fr) minmax(260px, 0.7fr);
-        gap: 42px;
+        grid-template-columns: minmax(0, 0.82fr) minmax(280px, 0.58fr);
+        gap: 54px;
         align-items: end;
-        margin-bottom: 34px;
+        margin-bottom: 38px;
       }
 
       .section-heading h2 {
         margin: 0;
         font-family: Georgia, "Times New Roman", serif;
-        font-size: clamp(34px, 5vw, 56px);
-        line-height: 1.08;
+        font-size: 62px;
+        line-height: 1.05;
       }
 
       .section-heading p {
@@ -214,32 +295,101 @@
         font-size: 16px;
       }
 
+      .deep .section-heading p {
+        color: rgba(255, 253, 248, 0.72);
+      }
+
+      .featured {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(280px, 0.45fr);
+        gap: 22px;
+        margin-bottom: 28px;
+      }
+
+      .featured-essay {
+        min-height: 320px;
+        display: grid;
+        align-content: end;
+        border: 1px solid rgba(24, 59, 52, 0.14);
+        border-radius: 8px;
+        padding: clamp(24px, 4vw, 42px);
+        background:
+          linear-gradient(135deg, rgba(255, 253, 248, 0.94), rgba(231, 236, 232, 0.86)),
+          var(--white);
+        box-shadow: var(--shadow);
+      }
+
+      .label {
+        display: inline-flex;
+        width: fit-content;
+        margin-bottom: 18px;
+        border: 1px solid rgba(154, 81, 55, 0.34);
+        border-radius: 999px;
+        padding: 7px 12px;
+        color: var(--clay);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .featured-essay h3 {
+        max-width: 760px;
+        margin: 0;
+        font-size: 58px;
+        line-height: 1.08;
+      }
+
+      .featured-essay p {
+        max-width: 680px;
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      .editor-note {
+        border: 1px solid rgba(24, 59, 52, 0.14);
+        border-radius: 8px;
+        padding: 28px;
+        background: var(--forest);
+        color: rgba(255, 253, 248, 0.78);
+      }
+
+      .editor-note h3 {
+        margin: 0 0 18px;
+        color: var(--white);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 29px;
+        line-height: 1.15;
+      }
+
+      .editor-note p {
+        margin: 0;
+      }
+
       .essay-list {
         display: grid;
-        gap: 0;
         border-top: 1px solid var(--line);
       }
 
       .essay {
         display: grid;
-        grid-template-columns: 120px minmax(0, 1fr) 150px;
-        gap: 24px;
+        grid-template-columns: 122px minmax(0, 1fr) 148px;
+        gap: 28px;
         align-items: center;
-        min-height: 118px;
+        min-height: 124px;
         border-bottom: 1px solid var(--line);
-        padding: 24px 0;
+        padding: 25px 0;
       }
 
       .essay time {
-        color: var(--rust);
-        font-size: 14px;
-        font-weight: 800;
+        color: var(--clay);
+        font-size: 13px;
+        font-weight: 900;
       }
 
       .essay h3 {
         margin: 0 0 8px;
-        font-size: clamp(21px, 3vw, 30px);
-        line-height: 1.22;
+        font-size: 32px;
+        line-height: 1.18;
       }
 
       .essay p {
@@ -247,14 +397,14 @@
         color: var(--muted);
       }
 
-      .essay .tag {
+      .tag {
         justify-self: end;
         border: 1px solid var(--line);
         border-radius: 999px;
         padding: 7px 12px;
-        color: var(--green-deep);
+        color: var(--forest);
         font-size: 13px;
-        font-weight: 800;
+        font-weight: 900;
       }
 
       .themes {
@@ -264,73 +414,97 @@
       }
 
       .theme {
-        min-height: 240px;
-        border: 1px solid var(--line);
+        min-height: 285px;
+        display: grid;
+        align-content: space-between;
+        border: 1px solid rgba(255, 253, 248, 0.2);
         border-radius: 8px;
-        padding: 24px;
-        background: var(--paper);
+        padding: 26px;
+        background: rgba(255, 253, 248, 0.06);
       }
 
       .theme-number {
-        color: var(--rust);
-        font-family: Georgia, serif;
-        font-size: 34px;
+        color: var(--gold);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 38px;
       }
 
       .theme h3 {
-        margin: 38px 0 12px;
-        font-size: 23px;
+        margin: 0 0 12px;
+        color: var(--white);
+        font-size: 24px;
       }
 
       .theme p {
         margin: 0;
-        color: var(--muted);
+        color: rgba(255, 253, 248, 0.72);
       }
 
       .about-grid {
         display: grid;
-        grid-template-columns: minmax(260px, 0.68fr) minmax(0, 1fr);
-        gap: 56px;
+        grid-template-columns: minmax(280px, 0.58fr) minmax(0, 1fr);
+        gap: 68px;
         align-items: start;
       }
 
       .quote {
-        border-left: 4px solid var(--rust);
-        padding-left: 22px;
+        border-left: 4px solid var(--clay);
+        padding-left: 24px;
         color: var(--blue);
         font-family: Georgia, "Times New Roman", serif;
-        font-size: clamp(26px, 4vw, 42px);
-        line-height: 1.2;
+        font-size: 48px;
+        line-height: 1.16;
+      }
+
+      .about-copy {
+        display: grid;
+        gap: 22px;
       }
 
       .about-copy p {
-        margin: 0 0 18px;
+        margin: 0;
         color: var(--muted);
         font-size: 17px;
       }
 
-      .note-band {
-        background: var(--green-deep);
+      .principles {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 8px;
+      }
+
+      .principle {
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+        color: var(--forest);
+        font-weight: 900;
+      }
+
+      .letter {
+        background:
+          linear-gradient(90deg, rgba(24, 59, 52, 0.96), rgba(38, 63, 89, 0.9)),
+          var(--forest);
         color: var(--white);
       }
 
-      .note-inner {
+      .letter-inner {
         display: grid;
-        grid-template-columns: minmax(0, 0.85fr) minmax(260px, 0.55fr);
-        gap: 42px;
+        grid-template-columns: minmax(0, 0.85fr) minmax(280px, 0.5fr);
+        gap: 48px;
         align-items: center;
       }
 
-      .note-inner h2 {
+      .letter h2 {
         margin: 0;
         font-family: Georgia, "Times New Roman", serif;
-        font-size: clamp(34px, 5vw, 58px);
-        line-height: 1.08;
+        font-size: 64px;
+        line-height: 1.06;
       }
 
-      .note-inner p {
-        margin: 0;
-        color: rgba(255, 253, 248, 0.78);
+      .letter p {
+        margin: 18px 0 0;
+        color: rgba(255, 253, 248, 0.76);
       }
 
       .subscribe {
@@ -338,10 +512,21 @@
         gap: 12px;
       }
 
+      .subscribe label {
+        display: grid;
+        gap: 8px;
+      }
+
+      .subscribe span {
+        color: rgba(255, 253, 248, 0.72);
+        font-size: 13px;
+        font-weight: 900;
+      }
+
       .subscribe input {
         width: 100%;
-        min-height: 50px;
-        border: 1px solid rgba(255, 253, 248, 0.42);
+        min-height: 52px;
+        border: 1px solid rgba(255, 253, 248, 0.36);
         border-radius: 8px;
         padding: 0 14px;
         background: rgba(255, 253, 248, 0.08);
@@ -350,37 +535,37 @@
       }
 
       .subscribe input::placeholder {
-        color: rgba(255, 253, 248, 0.62);
+        color: rgba(255, 253, 248, 0.56);
       }
 
       .subscribe button {
-        min-height: 50px;
+        min-height: 52px;
         border: 0;
         border-radius: 8px;
         background: var(--white);
-        color: var(--green-deep);
+        color: var(--forest);
         font: inherit;
-        font-weight: 900;
+        font-weight: 950;
         cursor: pointer;
       }
 
       .site-footer {
-        border-top: 1px solid var(--line);
-        padding: 28px 0;
-        background: var(--paper-deep);
+        border-top: 1px solid rgba(24, 59, 52, 0.16);
+        padding: 30px 0;
+        background: var(--mist);
         color: var(--muted);
         font-size: 14px;
       }
 
       .footer-inner {
-        width: min(1120px, calc(100% - 32px));
+        width: min(1180px, calc(100% - 36px));
         margin: 0 auto;
         display: flex;
         justify-content: space-between;
         gap: 18px;
       }
 
-      @media (max-width: 760px) {
+      @media (max-width: 840px) {
         .nav {
           align-items: flex-start;
           flex-direction: column;
@@ -396,26 +581,54 @@
         }
 
         .hero {
-          min-height: 680px;
+          min-height: 720px;
           background:
-            linear-gradient(90deg, rgba(10, 20, 18, 0.8), rgba(10, 20, 18, 0.32)),
-            linear-gradient(0deg, rgba(29, 37, 37, 0.48), transparent 46%),
+            linear-gradient(90deg, rgba(9, 22, 20, 0.86), rgba(9, 22, 20, 0.34)),
+            linear-gradient(0deg, rgba(9, 22, 20, 0.56), rgba(9, 22, 20, 0) 50%),
             url("assets/hero-writing-desk.png") center / cover;
         }
 
+        .hero-inner,
+        .section-heading,
+        .featured,
+        .about-grid,
+        .letter-inner {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
         .hero-inner {
-          padding: 72px 0 58px;
+          padding: 72px 0 54px;
+        }
+
+        .hero h1 {
+          font-size: 52px;
+        }
+
+        .hero-copy {
+          font-size: 18px;
+        }
+
+        .section-heading h2,
+        .featured-essay h3,
+        .letter h2 {
+          font-size: 39px;
+        }
+
+        .essay h3 {
+          font-size: 25px;
+        }
+
+        .quote {
+          font-size: 32px;
+        }
+
+        .hero-panel {
+          max-width: 420px;
         }
 
         .section {
-          padding: 58px 0;
-        }
-
-        .section-heading,
-        .about-grid,
-        .note-inner {
-          grid-template-columns: 1fr;
-          gap: 24px;
+          padding: 62px 0;
         }
 
         .essay {
@@ -423,11 +636,12 @@
           gap: 10px;
         }
 
-        .essay .tag {
+        .tag {
           justify-self: start;
         }
 
-        .themes {
+        .themes,
+        .principles {
           grid-template-columns: 1fr;
         }
 
@@ -456,17 +670,31 @@
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-inner">
-          <p class="eyebrow">Life Essays & Humanities</p>
-          <h1 id="hero-title">살아낸 시간에서 건져 올린 인문학</h1>
-          <p class="hero-copy">
-            평범한 하루, 오래 남은 상처, 사람과 관계, 책에서 만난 문장을
-            천천히 기록합니다. 삶을 해석하는 글, 다시 살아갈 용기를 주는
-            문장을 모읍니다.
-          </p>
-          <div class="hero-actions" aria-label="바로가기">
-            <a class="button primary" href="#essays">최근 글 읽기</a>
-            <a class="button" href="#about">글쓴이 소개</a>
+          <div>
+            <p class="kicker">Personal Review of Life</p>
+            <h1 id="hero-title">살아낸 시간에서 건져 올린 인문학</h1>
+            <p class="hero-copy">
+              경험은 지나가지만, 해석은 남습니다. 이곳은 삶의 장면과 책의 문장을
+              나란히 놓고 천천히 다시 읽는 개인 에세이 공간입니다.
+            </p>
+            <div class="hero-actions" aria-label="바로가기">
+              <a class="button primary" href="#essays">최근 글 읽기</a>
+              <a class="button" href="#about">글쓴이 소개</a>
+            </div>
           </div>
+
+          <aside class="hero-panel" aria-label="이번 호 소개">
+            <div class="issue">
+              <div class="issue-number">01</div>
+              <div>
+                <strong>첫 번째 기록</strong>
+                <p>
+                  늦게 이해한 선택, 상처가 남긴 언어, 책이 열어준 질문을 첫 글의
+                  방향으로 삼았습니다.
+                </p>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
 
@@ -480,19 +708,26 @@
             </p>
           </div>
 
-          <div class="essay-list">
-            <article class="essay">
-              <time datetime="2026-07-08">2026.07.08</time>
-              <div>
-                <h3>인생은 왜 늘 늦게 이해되는가</h3>
-                <p>
-                  그때는 몰랐던 말과 선택들이 시간이 지난 뒤에야 하나의 문장으로
-                  연결되는 순간에 대하여.
-                </p>
-              </div>
-              <span class="tag">삶의 해석</span>
+          <div class="featured">
+            <article class="featured-essay">
+              <span class="label">Featured Essay</span>
+              <h3>인생은 왜 늘 늦게 이해되는가</h3>
+              <p>
+                그때는 몰랐던 말과 선택들이 시간이 지난 뒤에야 하나의 문장으로
+                연결되는 순간에 대하여.
+              </p>
             </article>
 
+            <aside class="editor-note">
+              <h3>Editor's Note</h3>
+              <p>
+                이 홈페이지는 완성된 답을 전시하기보다, 삶을 해석하는 과정을
+                보여주는 작은 출판물처럼 운영됩니다.
+              </p>
+            </aside>
+          </div>
+
+          <div class="essay-list">
             <article class="essay">
               <time datetime="2026-07-08">2026.07.08</time>
               <div>
@@ -516,11 +751,22 @@
               </div>
               <span class="tag">인문학</span>
             </article>
+
+            <article class="essay">
+              <time datetime="2026-07-08">2026.07.08</time>
+              <div>
+                <h3>혼자였던 시간이 나를 설명해줄 때</h3>
+                <p>
+                  외로움과 고요함 사이에서 발견한 자기 이해의 감각을 적어둡니다.
+                </p>
+              </div>
+              <span class="tag">성찰</span>
+            </article>
           </div>
         </div>
       </section>
 
-      <section class="section" id="themes">
+      <section class="section deep" id="themes">
         <div class="wrap">
           <div class="section-heading">
             <h2>다루는 주제</h2>
@@ -533,29 +779,35 @@
           <div class="themes">
             <article class="theme">
               <div class="theme-number">01</div>
-              <h3>경험의 기록</h3>
-              <p>
-                실패, 전환점, 관계, 일과 선택처럼 직접 살아낸 장면을 글의
-                출발점으로 삼습니다.
-              </p>
+              <div>
+                <h3>경험의 기록</h3>
+                <p>
+                  실패, 전환점, 관계, 일과 선택처럼 직접 살아낸 장면을 글의
+                  출발점으로 삼습니다.
+                </p>
+              </div>
             </article>
 
             <article class="theme">
               <div class="theme-number">02</div>
-              <h3>인문학의 언어</h3>
-              <p>
-                철학, 문학, 역사, 예술의 문장을 빌려 오늘의 고민을 다시
-                해석합니다.
-              </p>
+              <div>
+                <h3>인문학의 언어</h3>
+                <p>
+                  철학, 문학, 역사, 예술의 문장을 빌려 오늘의 고민을 다시
+                  해석합니다.
+                </p>
+              </div>
             </article>
 
             <article class="theme">
               <div class="theme-number">03</div>
-              <h3>삶의 태도</h3>
-              <p>
-                더 잘 사는 기술보다, 무너지지 않고 살아가는 태도와 리듬을
-                탐구합니다.
-              </p>
+              <div>
+                <h3>삶의 태도</h3>
+                <p>
+                  더 잘 사는 기술보다, 무너지지 않고 살아가는 태도와 리듬을
+                  탐구합니다.
+                </p>
+              </div>
             </article>
           </div>
         </div>
@@ -577,13 +829,20 @@
               질문들로 구성됩니다. 아직 완성되지 않은 사람의 말이기에 더 가까이
               닿을 수 있다고 믿습니다.
             </p>
+            <div class="principles">
+              <div class="principle">천천히 읽히는 글</div>
+              <div class="principle">경험에서 출발하는 사유</div>
+              <div class="principle">과장 없는 문장</div>
+              <div class="principle">다시 살아갈 용기</div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="section note-band" id="letter">
-        <div class="wrap note-inner">
+      <section class="section letter" id="letter">
+        <div class="wrap letter-inner">
           <div>
+            <p class="kicker">Private Letter</p>
             <h2>새 글을 천천히 받아보세요</h2>
             <p>
               이름과 이메일을 연결하면 뉴스레터 영역으로 확장할 수 있습니다.
@@ -592,7 +851,7 @@
           </div>
           <form class="subscribe">
             <label>
-              <span class="eyebrow">Email</span>
+              <span>Email</span>
               <input type="email" name="email" placeholder="your@email.com">
             </label>
             <button type="button">소식 받기</button>
